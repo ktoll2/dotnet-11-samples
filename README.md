@@ -7,6 +7,7 @@ Small, runnable samples for features in .NET 11 and C# 15. Each sample lives in 
 | Folder | What it shows |
 |---|---|
 | [unions](unions) | C# 15 union types: declaring one, an exhaustive `switch`, the missing-case warning, and JSON serialization and deserialization. |
+| [older-approaches](older-approaches) | The "before" for unions: nullable returns, exceptions and status fields, and what the compiler and runtime do when a caller ignores an outcome. |
 | [unions-across-the-wire](unions-across-the-wire) | A Minimal API that returns unions, reads them from JSON bodies, uses a type classifier when the cases are ambiguous, and shows the generated OpenAPI `anyOf`. |
 | [async-validation](async-validation) | Async validation in a Minimal API: an async property rule, an async object rule, and an async options check that stops the app starting when a dependency is unreachable. |
 | [closed-hierarchies](closed-hierarchies) | C# 15 `closed` classes across two assemblies: an exhaustive `switch` over the subtypes, and the error for deriving from another assembly. |
