@@ -1,0 +1,70 @@
+### Requests for the unions-across-the-wire sample.
+### Start the app first (make run), then send these from VS Code (REST Client) or Rider.
+
+@baseUrl = http://localhost:5199
+
+### Returning the union directly: always 200 with the bare case value
+GET {{baseUrl}}/products/1/raw
+
+###
+GET {{baseUrl}}/products/2/raw
+
+### Mapping cases to status codes: 200
+GET {{baseUrl}}/products/1
+
+### 403
+GET {{baseUrl}}/products/2
+
+### 404
+GET {{baseUrl}}/products/3
+
+### Reading a union: a number works
+POST {{baseUrl}}/identifiers
+Content-Type: application/json
+
+42
+
+### An object works
+POST {{baseUrl}}/identifiers
+Content-Type: application/json
+
+{ "id": 1, "name": "Keyboard" }
+
+### A string fails (400): the web defaults read numbers from strings, so it matches two cases
+POST {{baseUrl}}/identifiers
+Content-Type: application/json
+
+"abc"
+
+### Overlapping object shapes fail (400)
+POST {{baseUrl}}/lookups
+Content-Type: application/json
+
+{ "id": 1, "name": "Keyboard" }
+
+### With a type classifier: product
+POST {{baseUrl}}/lookups/tagged
+Content-Type: application/json
+
+{ "type": "product", "id": 1, "name": "Keyboard" }
+
+### notFound
+POST {{baseUrl}}/lookups/tagged
+Content-Type: application/json
+
+{ "type": "notFound", "id": 7 }
+
+### forbidden
+POST {{baseUrl}}/lookups/tagged
+Content-Type: application/json
+
+{ "type": "forbidden", "id": 2 }
+
+### Unknown type (400)
+POST {{baseUrl}}/lookups/tagged
+Content-Type: application/json
+
+{ "type": "bogus", "id": 2 }
+
+### The generated OpenAPI document
+GET {{baseUrl}}/openapi/v1.json

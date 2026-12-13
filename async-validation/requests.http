@@ -1,0 +1,46 @@
+### Requests for the async-validation sample.
+### Start the app first (make run), then send these from VS Code (REST Client) or Rider.
+
+@baseUrl = http://localhost:5197
+
+### A valid registration: 200
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "new@example.com", "age": 30 }
+
+### Async property rule, email already registered: 400
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "taken@example.com", "age": 30 }
+
+### Synchronous rule, invalid email: 400
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "not-an-email", "age": 30 }
+
+### Synchronous rule, age out of range: 400
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "new@example.com", "age": 10 }
+
+### Async object rule, referrer does not exist: 400
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "new@example.com", "age": 30, "referrer": "nobody@example.com" }
+
+### Async object rule, referrer exists: 200
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "new@example.com", "age": 30, "referrer": "taken@example.com" }
+
+### Property rules fail, so the object rule never runs: 400 with Email and Age errors only
+POST {{baseUrl}}/registrations
+Content-Type: application/json
+
+{ "email": "taken@example.com", "age": 10, "referrer": "nobody@example.com" }
